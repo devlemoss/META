@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Platforms — Trabalho Escolar Senai</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--neon:#00AEEF;--cyan:#00F5FF;--electric:#007BFF;--deep:#081B33;--darker:#040d1a;--glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.08)}
+    *{box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:var(--darker);color:#e2e8f0;overflow-x:hidden}
+    .glass{background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(14px)}
+    .neon-glow{box-shadow:0 0 20px rgba(0,174,239,0.3),0 0 60px rgba(0,245,255,0.1)}
+    .neon-text{text-shadow:0 0 10px rgba(0,174,239,0.6),0 0 40px rgba(0,123,255,0.3)}
+    .card-hover{transition:transform .4s cubic-bezier(.25,.8,.25,1),box-shadow .4s}
+    .card-hover:hover{transform:translateY(-8px) scale(1.03) rotateX(2deg);box-shadow:0 0 40px rgba(0,174,239,0.5),0 0 80px rgba(0,245,255,0.2)}
+    .fade-in{opacity:0;transform:translateY(40px) scale(0.95);transition:opacity .7s cubic-bezier(.25,.8,.25,1),transform .7s cubic-bezier(.25,.8,.25,1)}
+    .fade-in.visible{opacity:1;transform:translateY(0) scale(1)}
+    .slide-left{opacity:0;transform:translateX(-60px);transition:opacity .7s,transform .7s}
+    .slide-left.visible{opacity:1;transform:translateX(0)}
+    .slide-right{opacity:0;transform:translateX(60px);transition:opacity .7s,transform .7s}
+    .slide-right.visible{opacity:1;transform:translateX(0)}
+    .zoom-in{opacity:0;transform:scale(0.7);transition:opacity .6s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+    .zoom-in.visible{opacity:1;transform:scale(1)}
+    #particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .section-container{position:relative;z-index:1}
+    .hero-section{min-height:calc(100 * min(var(--vh,1vh),1vh));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:-1;opacity:.3}
+    .hero-bg img{width:100%;height:100%;object-fit:cover}
+    .btn-neon{background:linear-gradient(135deg,var(--electric),var(--neon));border:none;padding:12px 28px;border-radius:50px;color:#fff;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 0 20px rgba(0,174,239,0.3)}
+    .btn-neon:hover{box-shadow:0 0 40px rgba(0,174,239,0.6);transform:scale(1.05)}
+    .timeline-line{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--neon),var(--electric),var(--cyan))}
+    @media(max-width:768px){.timeline-line{left:20px}}
+    .timeline-dot{width:16px;height:16px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);position:absolute;left:50%;transform:translateX(-50%);animation:pulse-dot 2s infinite}
+    @media(max-width:768px){.timeline-dot{left:20px}}
+    @keyframes pulse-dot{0%,100%{box-shadow:0 0 12px var(--neon)}50%{box-shadow:0 0 24px var(--cyan),0 0 40px var(--neon)}}
+    .kpi-value{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--electric));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow-text 3s ease-in-out infinite alternate}
+    @keyframes glow-text{0%{filter:brightness(1)}100%{filter:brightness(1.3)}}
+    .nav-btn{padding:8px 16px;border-radius:50px;font-size:0.85rem;font-weight:600;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;cursor:pointer;transition:all .3s}
+    .nav-btn:hover,.nav-btn.active{background:linear-gradient(135deg,var(--electric),var(--neon));color:#fff;border-color:transparent;box-shadow:0 0 20px rgba(0,174,239,0.3)}
+    .typing-cursor{display:inline-block;width:3px;height:1em;background:var(--cyan);animation:blink .7s infinite;margin-left:4px;vertical-align:text-bottom}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .widget-bot{position:fixed;bottom:24px;right:24px;z-index:999}
+    .widget-bubble{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--electric),var(--cyan));display:flex;align-items:center;justify-content:center;cursor:pointer;animation:float 3s ease-in-out infinite;box-shadow:0 0 30px rgba(0,174,239,.5)}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .chatbot-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(4,13,26,.92)}
+    .chatbot-modal.active{display:flex}
+    .obrigado-text{font-size:clamp(3rem,10vw,8rem);font-weight:900;background:linear-gradient(135deg,#00F5FF,#007BFF,#00AEEF,#00F5FF);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite;text-shadow:none;filter:drop-shadow(0 0 30px rgba(0,174,239,0.6))}
+    @keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .robot-wave{animation:wave-hand 1.5s ease-in-out infinite}
+    @keyframes wave-hand{0%,100%{transform:rotate(0deg)}25%{transform:rotate(20deg)}75%{transform:rotate(-10deg)}}
+    @keyframes slide-up-bounce{0%{opacity:0;transform:translateY(80px) scale(0.8)}60%{transform:translateY(-10px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    .stagger-1{transition-delay:.1s}
+    .stagger-2{transition-delay:.2s}
+    .stagger-3{transition-delay:.3s}
+    .stagger-4{transition-delay:.4s}
+    .stagger-5{transition-delay:.5s}
+    .stagger-6{transition-delay:.6s}
+    .stagger-7{transition-delay:.7s}
+    .stagger-8{transition-delay:.8s}
+    .pulse-border{animation:border-pulse 2s infinite}
+    @keyframes border-pulse{0%,100%{border-color:rgba(0,174,239,0.2)}50%{border-color:rgba(0,245,255,0.6)}}
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root">
+  <canvas id="particles-canvas"></canvas>
+  <div class="section-container"><!-- HERO -->
+   <header class="hero-section px-4">
+    <div class="hero-bg"><img data-template-id="hero-bg-img" class="canva-image" loading="lazy">
+    </div>
+    <h1 id="typed-title" class="text-4xl md:text-7xl font-black neon-text tracking-wide text-white"></h1>
+    <p data-template-id="hero-subtitle" class="canva-text text-lg md:text-2xl mt-4 opacity-80 max-w-2xl"></p>
+    <p data-template-id="hero-integrantes" class="canva-text text-base md:text-lg mt-3 opacity-70 max-w-2xl"></p>
+    <nav class="flex flex-wrap gap-3 mt-8 justify-center" aria-label="Tópicos"><button class="nav-btn" onclick="document.getElementById('section-identificacao').scrollIntoView({behavior:'smooth'})">1. Identificação</button> <button class="nav-btn" onclick="document.getElementById('section-historia').scrollIntoView({behavior:'smooth'})">2. História</button> <button class="nav-btn" onclick="document.getElementById('section-apps').scrollIntoView({behavior:'smooth'})">3. Aplicativos</button> <button class="nav-btn" onclick="document.getElementById('section-inovacao').scrollIntoView({behavior:'smooth'})">4. Inovação</button> <button class="nav-btn" onclick="document.getElementById('section-mercado').scrollIntoView({behavior:'smooth'})">5. Mercado</button> <button class="nav-btn" onclick="document.getElementById('section-informativos').scrollIntoView({behavior:'smooth'})">6. Informativos</button>
+    </nav>
+    <div class="absolute bottom-8 animate-bounce"><i data-lucide="chevron-down" style="width:32px;height:32px;color:#00F5FF"></i>
+    </div>
+   </header><!-- 1. IDENTIFICAÇÃO -->
+   <section id="section-identificacao" class="py-20 px-4 max-w-6xl mx-auto">
+    <h2 data-template-id="s1-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-12 neon-text"></h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div data-template-id="card-name" class="canva-card glass rounded-2xl p-6 card-hover fade-in stagger-1 pulse-border">
+      <p class="text-xs uppercase tracking-wider opacity-50 mb-2">Empresa</p>
+      <p data-template-id="card-name-text" class="canva-text text-xl font-bold"></p>
+     </div>
+     <div data-template-id="card-year" class="canva-card glass rounded-2xl p-6 card-hover fade-in stagger-2 pulse-border">
+      <p class="text-xs uppercase tracking-wider opacity-50 mb-2">Fundação</p>
+      <p data-template-id="card-year-text" class="canva-text text-xl font-bold"></p>
+     </div>
+     <div data-template-id="card-founders" class="canva-card glass rounded-2xl p-6 card-hover fade-in stagger-3 pulse-border">
+      <p class="text-xs uppercase tracking-wider opacity-50 mb-2">Fundadores</p>
+      <p data-template-id="card-founders-text" class="canva-text text-sm"></p>
+     </div>
+     <div data-template-id="card-location" class="canva-card glass rounded-2xl p-6 card-hover fade-in stagger-4 pulse-border">
+      <p class="text-xs uppercase tracking-wider opacity-50 mb-2">Origem</p>
+      <p data-template-id="card-location-text" class="canva-text text-xl font-bold"></p>
+     </div>
+     <div data-template-id="card-segment" class="canva-card glass rounded-2xl p-6 card-hover fade-in stagger-5 md:col-span-2 pulse-border">
+      <p class="text-xs uppercase tracking-wider opacity-50 mb-2">Segmento</p>
+      <p data-template-id="card-segment-text" class="canva-text text-sm"></p>
+     </div>
+    </div>
+   </section><!-- 2. HISTÓRIA -->
+   <section id="section-historia" class="py-20 px-4 max-w-5xl mx-auto">
+    <h2 data-template-id="s2-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-16 neon-text"></h2>
+    <div class="relative">
+     <div class="timeline-line"></div>
+     <div class="space-y-16">
+      <div class="fade-in stagger-1 relative flex flex-col md:flex-row items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2004" class="canva-card glass rounded-xl p-5 md:w-5/12 md:ml-auto md:mr-8 ml-12 md:ml-0"><span class="text-xs font-bold text-cyan-400">2004</span>
+        <p data-template-id="tl-2004-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-2 relative flex flex-col md:flex-row-reverse items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2006" class="canva-card glass rounded-xl p-5 md:w-5/12 md:mr-auto md:ml-8 ml-12 md:ml-0"><span class="text-xs font-bold text-blue-400">2006</span>
+        <p data-template-id="tl-2006-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-3 relative flex flex-col md:flex-row items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2012" class="canva-card glass rounded-xl p-5 md:w-5/12 md:ml-auto md:mr-8 ml-12 md:ml-0"><span class="text-xs font-bold text-cyan-400">2012</span>
+        <p data-template-id="tl-2012-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-4 relative flex flex-col md:flex-row-reverse items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2014" class="canva-card glass rounded-xl p-5 md:w-5/12 md:mr-auto md:ml-8 ml-12 md:ml-0"><span class="text-xs font-bold text-blue-400">2014</span>
+        <p data-template-id="tl-2014-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-5 relative flex flex-col md:flex-row items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2016" class="canva-card glass rounded-xl p-5 md:w-5/12 md:ml-auto md:mr-8 ml-12 md:ml-0"><span class="text-xs font-bold text-cyan-400">2016</span>
+        <p data-template-id="tl-2016-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-6 relative flex flex-col md:flex-row-reverse items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2019" class="canva-card glass rounded-xl p-5 md:w-5/12 md:mr-auto md:ml-8 ml-12 md:ml-0"><span class="text-xs font-bold text-blue-400">2019</span>
+        <p data-template-id="tl-2019-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-7 relative flex flex-col md:flex-row items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2021" class="canva-card glass rounded-xl p-5 md:w-5/12 md:ml-auto md:mr-8 ml-12 md:ml-0"><span class="text-xs font-bold text-cyan-400">2021</span>
+        <p data-template-id="tl-2021-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+      <div class="fade-in stagger-8 relative flex flex-col md:flex-row-reverse items-center">
+       <div class="timeline-dot" style="top:20px"></div>
+       <div data-template-id="tl-2024" class="canva-card glass rounded-xl p-5 md:w-5/12 md:mr-auto md:ml-8 ml-12 md:ml-0"><span class="text-xs font-bold text-blue-400">2024</span>
+        <p data-template-id="tl-2024-text" class="canva-text mt-1"></p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- 3. APLICATIVOS -->
+   <section id="section-apps" class="py-20 px-4 max-w-7xl mx-auto">
+    <h2 data-template-id="s-apps-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-12 neon-text"></h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+     <div data-template-id="app-facebook" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-1">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#1877F2">
+       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </svg>
+      <h3 data-template-id="app-facebook-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-facebook-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      <p data-template-id="app-facebook-features" class="canva-text text-xs mt-3 opacity-50"></p>
+     </div>
+     <div data-template-id="app-instagram" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-2">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24">
+       <defs>
+        <radialgradient id="ig-g">
+         <stop offset="0%" stop-color="#feda75" />
+         <stop offset="25%" stop-color="#fa7e1e" />
+         <stop offset="60%" stop-color="#d92e7f" />
+         <stop offset="100%" stop-color="#9b36b7" />
+        </radialgradient>
+       </defs><rect width="24" height="24" rx="5.5" fill="url(#ig-g)" /><circle cx="12" cy="12" r="3.5" fill="white" /><circle cx="18" cy="6" r="1.2" fill="white" />
+      </svg>
+      <h3 data-template-id="app-instagram-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-instagram-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      <p data-template-id="app-instagram-features" class="canva-text text-xs mt-3 opacity-50"></p>
+     </div>
+     <div data-template-id="app-whatsapp" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-3">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#25D366">
+       <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.08-1.33A9.95 9.95 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.13c-.22.62-1.28 1.18-1.77 1.26-.46.07-.9.2-3.04-.63-2.58-1.01-4.24-3.67-4.37-3.84-.13-.17-1.03-1.37-1.03-2.62 0-1.25.65-1.86.88-2.12.23-.26.5-.32.67-.32h.48c.15 0 .36-.06.56.43.22.52.73 1.8.8 1.93.06.13.1.28.02.45-.08.17-.13.27-.25.42-.13.15-.27.33-.38.44-.13.13-.26.27-.11.52.15.26.66 1.08 1.42 1.75.97.86 1.79 1.13 2.04 1.25.26.13.4.1.55-.06.15-.17.63-.73.8-.98.17-.26.33-.22.56-.13.23.08 1.44.68 1.69.8.25.13.42.19.48.3.06.1.06.6-.16 1.22z" />
+      </svg>
+      <h3 data-template-id="app-whatsapp-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-whatsapp-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      <p data-template-id="app-whatsapp-features" class="canva-text text-xs mt-3 opacity-50"></p>
+     </div>
+     <div data-template-id="app-messenger" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-4">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#0084FF">
+       <circle cx="12" cy="12" r="12" /><path d="M6.5 13l3-3 2.5 2.5L16 9" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" />
+      </svg>
+      <h3 data-template-id="app-messenger-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-messenger-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="app-threads" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-5">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#ffffff">
+       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z" />
+      </svg>
+      <h3 data-template-id="app-threads-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-threads-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="app-metaai" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-6 neon-glow">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#00AEEF">
+       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 7c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5.67-1.5 1.5-1.5zm-7 0c.83 0 1.5.67 1.5 1.5S9.33 12 8.5 12 7 11.33 7 10.5 7.67 9 8.5 9zm3.5 8.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+      </svg>
+      <h3 data-template-id="app-metaai-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-metaai-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      <p data-template-id="app-metaai-features" class="canva-text text-xs mt-3 opacity-50"></p>
+     </div>
+     <div data-template-id="app-quest" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-7">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="#FF6B35">
+       <rect x="2" y="8" width="20" height="8" rx="2" /><circle cx="8" cy="12" r="2" fill="white" /><circle cx="16" cy="12" r="2" fill="white" />
+      </svg>
+      <h3 data-template-id="app-quest-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-quest-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="app-horizon" class="canva-card glass rounded-2xl p-6 card-hover zoom-in stagger-8">
+      <svg class="w-12 h-12 mb-3" viewbox="0 0 24 24" fill="none" stroke="#4A90E2" stroke-width="2">
+       <circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="2" fill="#4A90E2" /><circle cx="12" cy="5" r="1.5" fill="#4A90E2" /><circle cx="12" cy="19" r="1.5" fill="#4A90E2" />
+      </svg>
+      <h3 data-template-id="app-horizon-name" class="canva-text font-bold text-lg"></h3>
+      <p data-template-id="app-horizon-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+    </div>
+   </section><!-- 4. INOVAÇÃO -->
+   <section id="section-inovacao" class="py-20 px-4 max-w-6xl mx-auto">
+    <h2 data-template-id="s-inno-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-12 neon-text"></h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+     <div data-template-id="inno-ai" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-1"><img data-template-id="inno-ai-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-ai-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-ai-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+     <div data-template-id="inno-meta" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-2"><img data-template-id="inno-meta-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-meta-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-meta-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+     <div data-template-id="inno-vr" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-3"><img data-template-id="inno-vr-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-vr-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-vr-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+     <div data-template-id="inno-ar" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-4"><img data-template-id="inno-ar-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-ar-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-ar-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+     <div data-template-id="inno-llama" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-5"><img data-template-id="inno-llama-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-llama-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-llama-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+     <div data-template-id="inno-connect" class="canva-card glass rounded-2xl overflow-hidden card-hover fade-in stagger-6"><img data-template-id="inno-connect-img" class="canva-image w-full h-48 object-cover" loading="lazy">
+      <div class="p-6">
+       <h3 data-template-id="inno-connect-title" class="canva-text font-bold text-xl"></h3>
+       <p data-template-id="inno-connect-desc" class="canva-text text-sm mt-2 opacity-70"></p>
+      </div>
+     </div>
+    </div>
+   </section><!-- 5. IMPACTO NO MERCADO -->
+   <section id="section-mercado" class="py-20 px-4 max-w-6xl mx-auto">
+    <h2 data-template-id="s5-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-6 neon-text"></h2>
+    <p data-template-id="s5-intro" class="canva-text text-center text-lg opacity-80 max-w-3xl mx-auto mb-12"></p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+     <div data-template-id="kpi-users" class="canva-card glass rounded-2xl p-6 text-center card-hover zoom-in stagger-1">
+      <p class="kpi-value">3.98B</p>
+      <p data-template-id="kpi-users-label" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="kpi-revenue" class="canva-card glass rounded-2xl p-6 text-center card-hover zoom-in stagger-2">
+      <p class="kpi-value">$42.3B</p>
+      <p data-template-id="kpi-revenue-label" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="kpi-ai" class="canva-card glass rounded-2xl p-6 text-center card-hover zoom-in stagger-3">
+      <p class="kpi-value">$18B+</p>
+      <p data-template-id="kpi-ai-label" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+     <div data-template-id="kpi-employees" class="canva-card glass rounded-2xl p-6 text-center card-hover zoom-in stagger-4">
+      <p class="kpi-value">70K+</p>
+      <p data-template-id="kpi-employees-label" class="canva-text text-sm mt-2 opacity-70"></p>
+     </div>
+    </div><!-- Extra market impact content -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+     <div data-template-id="market-1" class="canva-card glass rounded-2xl p-6 fade-in stagger-1 card-hover">
+      <h3 data-template-id="market-1-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-1-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+     <div data-template-id="market-2" class="canva-card glass rounded-2xl p-6 fade-in stagger-2 card-hover">
+      <h3 data-template-id="market-2-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-2-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+     <div data-template-id="market-3" class="canva-card glass rounded-2xl p-6 fade-in stagger-3 card-hover">
+      <h3 data-template-id="market-3-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-3-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+     <div data-template-id="market-4" class="canva-card glass rounded-2xl p-6 fade-in stagger-4 card-hover">
+      <h3 data-template-id="market-4-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-4-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+     <div data-template-id="market-5" class="canva-card glass rounded-2xl p-6 fade-in stagger-5 card-hover">
+      <h3 data-template-id="market-5-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-5-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+     <div data-template-id="market-6" class="canva-card glass rounded-2xl p-6 fade-in stagger-6 card-hover">
+      <h3 data-template-id="market-6-title" class="canva-text font-bold text-lg mb-2"></h3>
+      <p data-template-id="market-6-desc" class="canva-text text-sm opacity-70"></p>
+     </div>
+    </div>
+   </section><!-- 6. INFORMATIVOS -->
+   <section id="section-informativos" class="py-20 px-4 max-w-7xl mx-auto">
+    <h2 data-template-id="s-info-title" class="canva-text text-3xl md:text-4xl font-bold text-center mb-12 neon-text"></h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+     <div data-template-id="info-1" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-1"><img data-template-id="info-1-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-1-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-1-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-2" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-2"><img data-template-id="info-2-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-2-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-2-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-3" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-3"><img data-template-id="info-3-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-3-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-3-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-4" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-4"><img data-template-id="info-4-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-4-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-4-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-5" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-5"><img data-template-id="info-5-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-5-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-5-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-6" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-6"><img data-template-id="info-6-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-6-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-6-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-7" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-7"><img data-template-id="info-7-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-7-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-7-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+     <div data-template-id="info-8" class="canva-card glass rounded-2xl overflow-hidden card-hover zoom-in stagger-8"><img data-template-id="info-8-img" class="canva-image w-full h-36 object-cover" loading="lazy">
+      <div class="p-4">
+       <h3 data-template-id="info-8-title" class="canva-text font-bold"></h3>
+       <p data-template-id="info-8-desc" class="canva-text text-xs mt-1 opacity-60"></p>
+      </div>
+     </div>
+    </div>
+   </section><!-- OBRIGADO -->
+   <section class="py-32 px-4 text-center flex flex-col items-center justify-center">
+    <h2 data-template-id="obrigado-text" class="canva-text obrigado-text mb-8"></h2>
+    <div class="robot-wave">
+     <svg width="120" height="140" viewbox="0 0 120 140" fill="none"><rect x="35" y="50" width="50" height="60" rx="10" fill="#00AEEF" /> <rect x="45" y="110" width="12" height="25" rx="5" fill="#007BFF" /> <rect x="63" y="110" width="12" height="25" rx="5" fill="#007BFF" /> <circle cx="60" cy="35" r="22" fill="#00F5FF" /> <circle cx="52" cy="32" r="4" fill="#040d1a" /> <circle cx="68" cy="32" r="4" fill="#040d1a" /> <path d="M52 42 Q60 48 68 42" stroke="#040d1a" stroke-width="2.5" fill="none" stroke-linecap="round" /> <rect x="10" y="60" width="20" height="8" rx="4" fill="#007BFF" /> <rect x="85" y="55" width="25" height="8" rx="4" fill="#007BFF" transform="rotate(-30 85 55)" /> <circle cx="108" cy="45" r="6" fill="#00F5FF" /> <path d="M105 42 L111 42 M108 39 L108 45" stroke="#040d1a" stroke-width="1.5" stroke-linecap="round" />
+     </svg>
+    </div>
+    <p data-template-id="obrigado-sub" class="canva-text text-lg mt-6 opacity-70"></p>
+   </section><!-- FOOTER -->
+   <footer data-template-id="footer-section" class="canva-footer py-12 px-4 border-t border-white/10 text-center">
+    <p data-template-id="footer-text" class="canva-text text-sm opacity-60"></p>
+    <p data-template-id="footer-credits" class="canva-text text-xs mt-2 opacity-40"></p>
+   </footer>
+  </div><!-- CHATBOT MODAL -->
+  <div id="chatbot-modal" class="chatbot-modal" role="dialog" aria-modal="true" aria-label="MetaBot">
+   <div class="glass rounded-3xl p-6 w-full max-w-md mx-4 max-h-[80vh] flex flex-col neon-glow">
+    <div class="flex justify-between items-center mb-4">
+     <h3 data-template-id="chatbot-title" class="canva-text font-bold text-lg"></h3><button onclick="closeChatbot()" class="text-white/60 hover:text-white" aria-label="Fechar"><i data-lucide="x" style="width:24px;height:24px"></i></button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto space-y-3 mb-4 min-h-[200px]">
+     <div class="glass rounded-xl p-3 text-sm" data-template-id="chatbot-greeting">
+      <span class="canva-text"></span>
+     </div>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-3"><button class="text-xs btn-neon py-2 px-3" onclick="askBot('O que é a Meta?')">O que é a Meta?</button> <button class="text-xs btn-neon py-2 px-3" onclick="askBot('O que é o Metaverso?')">Metaverso?</button> <button class="text-xs btn-neon py-2 px-3" onclick="askBot('Como funciona a IA da Meta?')">IA da Meta?</button>
+    </div>
+    <form id="chat-form" class="flex gap-2"><label for="chat-input" class="sr-only">Pergunte ao MetaBot</label> <input id="chat-input" type="text" placeholder="Pergunte algo..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm outline-none focus:border-cyan-400"> <button type="submit" class="btn-neon px-4 py-2 text-sm">Enviar</button>
+    </form>
+   </div>
+  </div><!-- WIDGET -->
+  <div class="widget-bot">
+   <div class="widget-bubble" onclick="openChatbot()" aria-label="Abrir MetaBot">
+    <span class="text-2xl">🤖</span>
+   </div>
+  </div>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    // Particles
+    const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');let particles=[];
+    function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}resizeCanvas();window.addEventListener('resize',resizeCanvas);
+    for(let i=0;i<90;i++)particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+.5,dx:(Math.random()-.5)*.4,dy:(Math.random()-.5)*.4,a:Math.random()*.5+.1});
+    function animP(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>canvas.width)p.dx*=-1;if(p.y<0||p.y>canvas.height)p.dy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(0,174,239,${p.a})`;ctx.fill();
+    // Connect nearby particles
+    for(let j=i+1;j<particles.length;j++){const dx=p.x-particles[j].x,dy=p.y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(0,174,239,${0.1*(1-d/100)})`;ctx.stroke()}}});requestAnimationFrame(animP)}animP();
+
+    // Typing
+    const titleText="Trabalho Escolar Senai";const typedEl=document.getElementById('typed-title');let ti=0;
+    function typeChar(){if(ti<titleText.length){typedEl.textContent=titleText.slice(0,ti+1);ti++;setTimeout(typeChar,80)}else{typedEl.innerHTML=titleText+'<span class="typing-cursor"></span>'}}
+    setTimeout(typeChar,600);
+
+    // Scroll reveal
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+    document.querySelectorAll('.fade-in,.slide-left,.slide-right,.zoom-in').forEach(el=>obs.observe(el));
+
+    // Chatbot
+    const faq={'O que é a Meta?':'A Meta é uma empresa global de tecnologia focada em redes sociais, inteligência artificial e metaverso.','Quem criou a Meta?':'Fundada por Mark Zuckerberg, Eduardo Saverin, Dustin Moskovitz e Chris Hughes em 2004.','O que é o Metaverso?':'Ambiente virtual imersivo onde pessoas interagem por avatares 3D. A Meta investe bilhões nessa fronteira digital.','Como funciona a IA da Meta?':'A Meta desenvolve modelos como LLaMA e Meta AI, potencializando recomendações, tradução e assistentes virtuais.','O que são Reels?':'Vídeos curtos no Instagram e Facebook com ferramentas de edição, música e efeitos.'};
+    function openChatbot(){document.getElementById('chatbot-modal').classList.add('active')}
+    function closeChatbot(){document.getElementById('chatbot-modal').classList.remove('active')}
+    function askBot(q){const msgs=document.getElementById('chat-messages');msgs.innerHTML+=`<div class="text-right"><span class="inline-block glass rounded-xl p-3 text-sm">${q}</span></div>`;const keys=Object.keys(faq);const match=keys.find(k=>q.toLowerCase().includes(k.toLowerCase().replace('?','').slice(0,15)));const answer=faq[q]||faq[match]||'Desculpe, não tenho essa informação. Tente uma das sugestões!';setTimeout(()=>{msgs.innerHTML+=`<div class="glass rounded-xl p-3 text-sm">${answer}</div>`;msgs.scrollTop=msgs.scrollHeight},400)}
+    document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chat-input');if(input.value.trim()){askBot(input.value.trim());input.value=''}});
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a116c99383d601b2',t:'MTc4MjQyMDAyNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
